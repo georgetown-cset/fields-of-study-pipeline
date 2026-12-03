@@ -53,11 +53,10 @@ pip install -r requirements.txt
 
 Some assets are large, so we're using [dvc](https://dvc.org/doc/start).
 GitHub is responsible for tracking the asset metadata in `.dvc` files and DVC stores the assets themselves in GCS.
-Retrieve them with `dvc pull`.
+Retrieve them with `dvc pull`.  
 
 ```shell
 dvc pull
-cd assets/scientific-lit-embeddings/ && dvc pull && cd ../..
 ```
 
 You can also find assets backed up to `gs://fields-of-study/assets`, as a result of running `copy_assets_to_gcs.sh`.
@@ -66,7 +65,7 @@ You can also find assets backed up to `gs://fields-of-study/assets`, as a result
 
 The pipeline creates and tears down an instance `fos-runner` for inference.
 
-DVC is backed by storage in the `gs://fields-of-study-model` bucket. 
+DVC is backed by storage in the `gs://fields-of-study-model` bucket. You must have access granted to you in this bucket to retrieve these assets.
 When retrieving the merged corpus (`fos/corpus.py`) we use the 
 [`field_model_replication`](https://console.cloud.google.com/bigquery?project=gcp-cset-projects&p=gcp-cset-projects&d=field_model_replication&page=dataset)
 BQ dataset and the `gs://fields-of-study` bucket.
